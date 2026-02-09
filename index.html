@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Unit 3 Vocabulary - 83 Words</title>
+    <style>
+        :root { --p: #3498db; --bg: #f2f2f7; --txt: #1c1c1e; --success: #34c759; --danger: #ff3b30; --secondary: #8e8e93; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        body { font-family: -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 10px; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+        .quiz-card { background: white; width: 100%; max-width: 450px; padding: 15px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; flex-direction: column; min-height: 520px; margin-top: 5px; }
+        #start-screen, .result-box { text-align: center; margin: auto 0; }
+        .mode-btn { width: 100%; padding: 18px; margin: 10px 0; border: none; border-radius: 15px; background: #f1f3f5; font-size: 17px; font-weight: 700; cursor: pointer; color: var(--txt); }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .category-tag { background: #3498db15; padding: 4px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; color: var(--p); text-transform: uppercase; }
+        .counter { font-size: 13px; font-weight: 600; color: var(--secondary); }
+        .progress-bar { width: 100%; height: 5px; background: #e5e5ea; border-radius: 3px; margin-bottom: 15px; overflow: hidden; }
+        #progress { height: 100%; background: var(--p); width: 0%; transition: 0.3s ease; }
+        .question-text { font-size: 24px; font-weight: 800; color: var(--txt); min-height: 60px; text-align: center; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;}
+        .options { display: grid; gap: 10px; width: 100%; }
+        .opt { padding: 16px; border: 2px solid #f2f2f7; border-radius: 15px; background: white; font-size: 15px; font-weight: 600; color: var(--txt); cursor: pointer; }
+        .correct { background: var(--success) !important; color: white !important; border-color: var(--success) !important; }
+        .wrong { background: var(--danger) !important; color: white !important; border-color: var(--danger) !important; }
+        .footer { margin-top: auto; padding-top: 15px; }
+        .score-row { font-weight: 700; font-size: 16px; text-align: center; color: var(--secondary); margin-bottom: 10px; }
+        .btn-container { display: flex; gap: 10px; width: 100%; height: 50px; }
+        .action-btn { flex: 1; border-radius: 14px; font-weight: 700; cursor: pointer; border: none; font-size: 14px; }
+        #finish-btn { background: #fff; color: var(--danger); border: 2px solid var(--danger); }
+        #next-btn { background: var(--txt); color: white; visibility: hidden; } 
+        .result-pct { font-size: 55px; font-weight: 900; color: var(--p); margin: 5px 0; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-card">
+    <div id="start-screen">
+        <h1 style="font-size: 24px;">Unit 3 Test</h1>
+        <p style="color: var(--secondary); font-size: 14px;">Coming and going (83 ta so'z)</p>
+        <button class="mode-btn" onclick="startQuiz('uz-en')">O'zbekcha ➔ Inglizcha</button>
+        <button class="mode-btn" onclick="startQuiz('en-uz')">Inglizcha ➔ O'zbekcha</button>
+    </div>
+
+    <div id="quiz-area" style="display: none; flex-direction: column; flex-grow: 1;">
+        <div class="header">
+            <span id="category" class="category-tag">...</span>
+            <span id="counter" class="counter">0 / 0</span>
+        </div>
+        <div class="progress-bar"><div id="progress"></div></div>
+        <div id="q-text" class="question-text">...</div>
+        <div id="options" class="options"></div>
+        
+        <div class="footer">
+            <div class="score-row" id="score-info">Ball: 0</div>
+            <div class="btn-container">
+                <button id="finish-btn" class="action-btn" onclick="showResults()">Tugatish</button>
+                <button id="next-btn" class="action-btn" onclick="nextQuestion()">Keyingisi &rarr;</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const dictionary = [
+        // Topic Vocabulary
+        {en:"abroad", uz:"chet el", c:"Topic Vocabulary"}, {en:"accommodation", uz:"turar joy", c:"Topic Vocabulary"}, {en:"book", uz:"buyurtma qilmoq", c:"Topic Vocabulary"}, {en:"break", uz:"tanaffus (sindirmoq)", c:"Topic Vocabulary"}, {en:"cancel", uz:"bekor qilmoq", c:"Topic Vocabulary"}, {en:"catch", uz:"tutmoq", c:"Topic Vocabulary"}, {en:"coach", uz:"turistik avtobus", c:"Topic Vocabulary"}, {en:"convenient", uz:"qulay", c:"Topic Vocabulary"}, {en:"crash", uz:"avariya", c:"Topic Vocabulary"}, {en:"crowded", uz:"tiqilinch", c:"Topic Vocabulary"}, {en:"cruise", uz:"katta kema", c:"Topic Vocabulary"}, {en:"delay", uz:"kechiktirmoq", c:"Topic Vocabulary"}, {en:"destination", uz:"manzil", c:"Topic Vocabulary"}, {en:"ferry", uz:"solsimon katta kema", c:"Topic Vocabulary"}, {en:"flight", uz:"uchish", c:"Topic Vocabulary"}, {en:"foreign", uz:"chet ellik", c:"Topic Vocabulary"}, {en:"harbour", uz:"bandargoh", c:"Topic Vocabulary"}, {en:"journey", uz:"sayohat", c:"Topic Vocabulary"}, {en:"luggage", uz:"bagaj, yuk", c:"Topic Vocabulary"}, {en:"nearby", uz:"yaqinida", c:"Topic Vocabulary"}, {en:"pack", uz:"joylamoq", c:"Topic Vocabulary"}, {en:"passport", uz:"pasport", c:"Topic Vocabulary"}, {en:"platform", uz:"platforma", c:"Topic Vocabulary"}, {en:"public transport", uz:"jamoat transporti", c:"Topic Vocabulary"}, {en:"reach", uz:"yetib olmoq", c:"Topic Vocabulary"}, {en:"resort", uz:"kurort", c:"Topic Vocabulary"}, {en:"souvenir", uz:"suviner", c:"Topic Vocabulary"}, {en:"traffic", uz:"tiqilinch (mashinalar)", c:"Topic Vocabulary"}, {en:"trip", uz:"sayohat", c:"Topic Vocabulary"}, {en:"vehicle", uz:"transport", c:"Topic Vocabulary"},
+        // Phrasal Verbs
+        {en:"Get in (to)", uz:"mashinaga minmoq", c:"Phrasal Verbs"}, {en:"Get off", uz:"transportdan tushmoq", c:"Phrasal Verbs"}, {en:"Get on (to)", uz:"transportga chiqmoq", c:"Phrasal Verbs"}, {en:"Get out (of)", uz:"mashinadan/xonadan chiqmoq", c:"Phrasal Verbs"}, {en:"Go away", uz:"tashlab ketmoq", c:"Phrasal Verbs"}, {en:"Go back (to)", uz:"ortga qaytmoq", c:"Phrasal Verbs"}, {en:"Set off", uz:"sayohatni boshlamoq", c:"Phrasal Verbs"}, {en:"Take off", uz:"yerdan ko'tarilmoq", c:"Phrasal Verbs"},
+        // Prepositional Phrases
+        {en:"By air/sea/bus/car", uz:"havo/dengiz/avtobus orqali", c:"Prepositional Phrases"}, {en:"On board", uz:"qayiqda/samolyotda", c:"Prepositional Phrases"}, {en:"On foot", uz:"piyoda", c:"Prepositional Phrases"}, {en:"On holiday", uz:"ta'tilda", c:"Prepositional Phrases"}, {en:"On schedule", uz:"jadvalda", c:"Prepositional Phrases"}, {en:"On the coast", uz:"qirg'oqda", c:"Prepositional Phrases"},
+        // Word Formation
+        {en:"attract", uz:"maftun qilmoq", c:"Word Formation"}, {en:"attractive", uz:"maftunkor", c:"Word Formation"}, {en:"attraction", uz:"o'ziga jalb qilishlik", c:"Word Formation"}, {en:"back", uz:"orqa", c:"Word Formation"}, {en:"backwards", uz:"orqaga", c:"Word Formation"}, {en:"choose", uz:"tanlamoq", c:"Word Formation"}, {en:"choice", uz:"tanlov", c:"Word Formation"}, {en:"comfort", uz:"qulaylik", c:"Word Formation"}, {en:"comfortable", uz:"qulay", c:"Word Formation"}, {en:"uncomfortable", uz:"noqulay", c:"Word Formation"}, {en:"depart", uz:"jo'nab ketmoq", c:"Word Formation"}, {en:"departure", uz:"jo'nash", c:"Word Formation"}, {en:"direct", uz:"yo'l ko'rsatmoq", c:"Word Formation"}, {en:"direction", uz:"yo'nalish", c:"Word Formation"}, {en:"drive", uz:"haydamoq", c:"Word Formation"}, {en:"drove", uz:"drive (o'tgan zamon)", c:"Word Formation"}, {en:"driven", uz:"drive (P.P shakli)", c:"Word Formation"}, {en:"driver", uz:"haydovchi", c:"Word Formation"}, {en:"fly", uz:"uchmoq", c:"Word Formation"}, {en:"flew", uz:"fly (o'tgan zamon)", c:"Word Formation"}, {en:"flown", uz:"fly (P.P shakli)", c:"Word Formation"}, {en:"flight", uz:"uchish (ot)", c:"Word Formation"}, {en:"travel", uz:"sayohat", c:"Word Formation"}, {en:"traveller", uz:"sayohatchi", c:"Word Formation"}, {en:"visit", uz:"tashrif buyurmoq", c:"Word Formation"}, {en:"visitor", uz:"tashrif buyuruvchi", c:"Word Formation"},
+        // Word Patterns
+        {en:"Close to", uz:"...ga yaqin", c:"Word Patterns"}, {en:"Famous for", uz:"... bilan mashhur", c:"Word Patterns"}, {en:"Far from", uz:"...dan uzoq", c:"Word Patterns"}, {en:"Late for", uz:"...ga kechikmoq", c:"Word Patterns"}, {en:"Suitable for", uz:"...ga mos", c:"Word Patterns"}, {en:"Arrive at", uz:"aeroportga yetib kelmoq", c:"Word Patterns"}, {en:"Arrive in", uz:"shahar/davlatga yetib kelmoq", c:"Word Patterns"}, {en:"Ask sb about", uz:"kimdandur ... haqida so'ramoq", c:"Word Patterns"}, {en:"Ask for", uz:"so'ramoq (nimanidur)", c:"Word Patterns"}, {en:"Look at", uz:"...ga qaramoq", c:"Word Patterns"}, {en:"Prepare for", uz:"...ga tayyorlanmoq", c:"Word Patterns"}, {en:"Provide sb with", uz:"kimnidur ... bilan ta'minlamoq", c:"Word Patterns"}, {en:"Wait for", uz:"...ni kutmoq", c:"Word Patterns"}
+    ];
+
+    let quiz = [], current = 0, score = 0, mode = '', answered = false;
+    function startQuiz(m) {
+        if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance("")); }
+        mode = m; score = 0; current = 0; quiz = [...dictionary].sort(() => Math.random() - 0.5);
+        document.getElementById('start-screen').style.display = 'none'; document.getElementById('quiz-area').style.display = 'flex';
+        render();
+    }
+    function render() {
+        answered = false; const item = quiz[current];
+        document.getElementById('category').innerText = item.c;
+        document.getElementById('counter').innerText = `${current + 1} / ${quiz.length}`;
+        document.getElementById('progress').style.width = `${(current / quiz.length) * 100}%`;
+        document.getElementById('q-text').innerText = mode === 'uz-en' ? item.uz : item.en;
+        document.getElementById('score-info').innerText = `Ball: ${score}`;
+        const correctVal = mode === 'uz-en' ? item.en : item.uz;
+        let opts = [correctVal];
+        while(opts.length < 4) {
+            let r = dictionary[Math.floor(Math.random() * dictionary.length)];
+            let v = mode === 'uz-en' ? r.en : r.uz;
+            if(!opts.includes(v)) opts.push(v);
+        }
+        opts.sort(() => Math.random() - 0.5);
+        const optBox = document.getElementById('options');
+        optBox.innerHTML = '';
+        opts.forEach(o => {
+            const b = document.createElement('button'); b.className = 'opt'; b.innerText = o;
+            b.onclick = () => check(b, o, correctVal, item.en); optBox.appendChild(b);
+        });
+        document.getElementById('next-btn').style.visibility = 'hidden';
+    }
+    function check(btn, selected, correct, speakWord) {
+        if(answered) return; answered = true;
+        if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(speakWord); u.lang = 'en-US'; u.rate = 0.85; window.speechSynthesis.speak(u); }
+        if(selected === correct) { btn.classList.add('correct'); score++; } 
+        else { btn.classList.add('wrong'); document.querySelectorAll('.opt').forEach(x => { if(x.innerText === correct) x.classList.add('correct'); }); }
+        document.getElementById('score-info').innerText = `Ball: ${score}`; document.getElementById('next-btn').style.visibility = 'visible';
+    }
+    function nextQuestion() { current++; if(current < quiz.length) render(); else showResults(); }
+    function showResults() {
+        const total = answered ? current + 1 : current; const p = total === 0 ? 0 : Math.round((score/total)*100);
+        document.getElementById('quiz-area').innerHTML = `
+            <div class="result-box"><div class="result-pct">${p}%</div><p style="font-weight:700; color:var(--secondary); margin-bottom:20px;">To'g'ri: ${score} / ${total}</p>
+            <button class="mode-btn" onclick="location.reload()" style="background:var(--p); color:white;">Qayta boshlash</button></div>`;
+    }
+</script>
+</body>
+</html>
